@@ -114,7 +114,7 @@
           "response": []
         },
         {
-          "name": "Iniciar sesión",
+          "name": "Iniciar sesión (Admin)",
           "event": [
             {
               "listen": "test",
@@ -164,7 +164,62 @@
                 "login"
               ]
             },
-            "description": "Valida credenciales y devuelve el token JWT junto con el rol del usuario. Guarda el token automáticamente en la colección."
+            "description": "Inicia sesión como administrador (`ADMIN`) y guarda el token JWT automáticamente en `{{token}}`."
+          },
+          "response": []
+        },
+        {
+          "name": "Iniciar sesión (Cliente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Autenticación exitosa', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    if (data && data.token) {",
+                  "        pm.collectionVariables.set('token', data.token);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{clienteEmail}}\",\n  \"contrasenia\": \"{{clientePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Inicia sesión como cliente (`USER`) usando `{{clienteEmail}}` / `{{clientePassword}}` y guarda el token JWT automáticamente en `{{token}}`."
           },
           "response": []
         },
