@@ -5,6 +5,7 @@
 import { initNavbar } from "./components/navbar.js";
 import { initNavbarAdmin } from "./components/navbarAdmin.js";
 import { initFooter } from "./components/footer.js";
+import { initBackendWarmup } from "./services/backendWarmup.js";
 
 /**
  * Carga e inyecta dinámicamente un componente HTML modular.
@@ -47,6 +48,8 @@ async function loadComponent(containerId, componentFile, onLoadedCallback) {
 // Inicialización cuando el DOM esté listo
 if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", () => {
+        initBackendWarmup();
+
         // Header y Navbar
         const headerContainer = document.getElementById("header-container");
         if (headerContainer) {
