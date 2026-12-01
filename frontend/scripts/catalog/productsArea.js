@@ -108,11 +108,20 @@ async function loadCatalogFromApi() {
 
     gridContainer.innerHTML = `
         <div class="products-loading text-center py-5">
-            <p class="status-message">Cargando catálogo...</p>
+            <p class="status-message" id="catalog-loading-status">Cargando catálogo...</p>
         </div>
     `;
     if (paginationContainer) paginationContainer.style.display = "none";
     if (countElement) countElement.textContent = "Cargando productos...";
+
+    const onBackendWaking = () => {
+        const loadingEl = document.getElementById("catalog-loading-status");
+        if (loadingEl) {
+            loadingEl.textContent = "Encendiendo el servidor (plan gratuito)... Esto puede tardar entre 60 y 90 segundos la primera vez.";
+        }
+        if (countElement) countElement.textContent = "Encendiendo servidor...";
+    };
+    window.addEventListener("tmv:backend-waking", onBackendWaking);
 
     try {
         const { products } = await fetchProducts({ size: 100 });
@@ -136,6 +145,8 @@ async function loadCatalogFromApi() {
         `;
         if (countElement) countElement.textContent = "Error al cargar productos";
         document.getElementById("retry-catalog-btn")?.addEventListener("click", loadCatalogFromApi);
+    } finally {
+        window.removeEventListener("tmv:backend-waking", onBackendWaking);
     }
 }
 

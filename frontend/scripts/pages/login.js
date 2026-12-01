@@ -5,8 +5,10 @@
 import { initNotebookToggle } from "../auth/authToggle.js";
 import { initRegistroUsuario } from "../auth/registroUsuario.js";
 import { initLoginUsuario } from "../auth/loginUsuario.js";
+import { initBackendWarmup } from "../services/backendWarmup.js";
 
 document.addEventListener("DOMContentLoaded", () => {
+    initBackendWarmup();
     initNotebookToggle();
     initRegistroUsuario();
     initLoginUsuario();
