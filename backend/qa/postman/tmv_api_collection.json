@@ -22,6 +22,26 @@
       "type": "string"
     },
     {
+      "key": "adminEmail",
+      "value": "admin@tmv.com",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "Admin#2026",
+      "type": "string"
+    },
+    {
+      "key": "clienteEmail",
+      "value": "cliente@tmv.com",
+      "type": "string"
+    },
+    {
+      "key": "clientePassword",
+      "value": "Cliente#2026",
+      "type": "string"
+    },
+    {
       "key": "token",
       "value": "",
       "type": "string"
@@ -127,7 +147,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"compras@minimercadola80.com\",\n  \"contrasenia\": \"Tmv2026*La80\"\n}",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"contrasenia\": \"{{adminPassword}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
