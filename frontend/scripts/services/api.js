@@ -4,7 +4,7 @@
 
 import { obtenerToken, limpiarSesionJWT } from "../auth/sessionStorage.js";
 
-export const API_BASE_URL = "https://tmv-project-6fb99.containers.snapdeploy.app";
+export const API_BASE_URL = "https://tmv-project-1.onrender.com";
 export const BACKEND_AWAKE_KEY = "tmvBackendAwakeAt";
 
 const WAKEUP_SLOW_MS = 2500;

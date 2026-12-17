@@ -2,7 +2,7 @@
 
 **El núcleo que conecta la experiencia web con los datos del negocio.**
 
-El backend de Tu Mayorista Virtual procesa las solicitudes de la interfaz, gestiona la identidad de los usuarios y mantiene la información comercial. Está desplegado en **SnapDeploy** e integrado con una base de datos **MySQL en Enzonic**.
+El backend de Tu Mayorista Virtual procesa las solicitudes de la interfaz, gestiona la identidad de los usuarios y mantiene la información comercial. Está desplegado en **Render** e integrado con una base de datos **MySQL en Enzonic**.
 
 [🌐 Visitar la plataforma](https://tmv.lozano-julian05.workers.dev/) · [Presentación del proyecto](../README.md) · [Frontend](../frontend/README.md)
 

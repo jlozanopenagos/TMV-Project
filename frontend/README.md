@@ -8,7 +8,7 @@ El frontend convierte los servicios de TMV en una experiencia visual para client
 
 ## Su papel en la plataforma
 
-La interfaz está desplegada en **Cloudflare Workers** y se comunica con el backend de **SnapDeploy**, que valida las operaciones y accede a **MySQL en Enzonic**. Así, la información comercial y las cuentas se gestionan mediante servicios del servidor.
+La interfaz está desplegada en **Cloudflare Workers** y se comunica con el backend en **Render**, que valida las operaciones y accede a **MySQL en Enzonic**. Así, la información comercial y las cuentas se gestionan mediante servicios del servidor.
 
 El frontend utiliza **HTML5, CSS propio y JavaScript modular**. La presentación se adapta a distintos tamaños de pantalla y mantiene una identidad visual compartida entre secciones.
 

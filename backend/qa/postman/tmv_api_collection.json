@@ -18,7 +18,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "https://tmv-project-6fb99.containers.snapdeploy.app",
+      "value": "https://tmv-project-1.onrender.com",
       "type": "string"
     },
     {
