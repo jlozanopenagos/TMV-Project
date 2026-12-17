@@ -26,7 +26,7 @@ La interfaz presenta la información y recoge las acciones del usuario. El backe
 | Capa | Tecnologías | Despliegue |
 | --- | --- | --- |
 | **Presentación** | HTML5, CSS y JavaScript modular | Cloudflare Workers |
-| **Lógica y servicios** | Java 21, Spring Boot, Spring Security, Spring Data JPA y Gradle | SnapDeploy |
+| **Lógica y servicios** | Java 21, Spring Boot, Spring Security, Spring Data JPA y Gradle | Render |
 | **Persistencia** | MySQL | Enzonic |
 
 Esta separación permite evolucionar la experiencia visual y las reglas comerciales de forma independiente, manteniendo los datos del negocio centralizados. El servidor verifica la identidad y los permisos antes de autorizar las operaciones protegidas. El formulario de contacto utiliza Web3Forms para el envío de solicitudes.

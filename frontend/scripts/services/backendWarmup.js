@@ -94,7 +94,7 @@ function hideWakingBanner(succeeded) {
 }
 
 /**
- * Despierta el contenedor de SnapDeploy y la base de datos en segundo plano
+ * Despierta el contenedor en Render y la base de datos en segundo plano
  * sin mostrar banner en páginas estáticas, mientras escucha eventos reales
  * de espera en peticiones de usuario.
  */
